@@ -1,4 +1,4 @@
-// 메인 — 사진 히어로(세 장 교차) · 번호 붙은 작업 줄(올리면 사진이 바뀜) · 증상표 · 진행 순서(선이 차오름) · 사진 레일 · 지역 · 질문 · 소개
+// 메인 — 좌우 히어로(사진 세 장 교차) · 작업 사진 카드 · 진행 순서 사진 카드 · 증상표 · 사진 레일 · 지역 · 질문 · 소개
 // 사실 근거: source/FACTS.md. 금액·건수·보장·영업 시간 표현 없음. 사진은 업체가 준 현장 사진만.
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -30,10 +30,10 @@ const SYMPTOMS = [
 ];
 
 const FLOW = [
-  { t: '문의', d: '전화나 문자로 막힌 곳과 증상을 알려 주시면 방문 시간을 정합니다.' },
-  { t: '원인 확인', d: '물이 내려가는 상태를 보고, 필요하면 내시경 카메라로 배관 속을 확인합니다.' },
-  { t: '작업', d: '케이블 장비로 풀거나 꺼내고, 벽에 붙은 찌꺼기는 고압세척으로 씻어 냅니다.' },
-  { t: '배수 확인', d: '물을 충분히 흘려 내려가는 속도와 연결부를 확인하고 마칩니다.' },
+  { id: 'w006', t: '문의', d: '전화나 문자로 막힌 곳과 증상을 알려 주시면 방문 시간을 정합니다.' },
+  { id: 'w017', t: '원인 확인', d: '물이 내려가는 상태를 보고, 필요하면 내시경 카메라로 배관 속을 확인합니다.' },
+  { id: 'w032', t: '작업', d: '케이블 장비로 풀거나 꺼내고, 벽에 붙은 찌꺼기는 고압세척으로 씻어 냅니다.' },
+  { id: 'w025', t: '배수 확인', d: '물을 충분히 흘려 내려가는 속도와 연결부를 확인하고 마칩니다.' },
 ];
 
 const FAQ = [
@@ -80,27 +80,34 @@ export function Home() {
 
       <section className="dh-sec">
         <div className="wrap">
-          <Head no="01" label="작업 안내" sub="항목을 누르면 원인과 작업 방식, 문의 전에 확인할 것을 볼 수 있습니다.">막힌 곳에 따라 <em>작업이 다릅니다</em></Head>
-          <ol className="dh-sv" data-reveal>
+          <Head no="01" label="작업 안내" sub="사진을 누르면 원인과 작업 방식, 문의 전에 확인할 것을 볼 수 있습니다.">막힌 곳에 따라 <em>작업이 다릅니다</em></Head>
+          <ul className="dh-sv">
             {SVC_ORDER.map((k, i) => { const kp = svcLink(k); return (
-              <li key={k}>
-                <CaseImg id={SVC_PHOTO[k]} className="dh-sv-img" />
+              <li key={k} data-reveal>
                 <Link className="dh-sv-a" href={`/service/${k}/`} prefetch={false}>
+                  <CaseImg id={SVC_PHOTO[k]} />
                   <small>{no2(i)}</small>
                   <b>{SVC[k].name}</b>
-                  <span>{SVC[k].one}</span>
-                  <i><IconArrow /></i>
                 </Link>
+                <p>{SVC[k].one}</p>
                 {kp && <Link className="dh-sv-kw" href={pagePath(kp)} prefetch={false}>{kp.kw}</Link>}
               </li>
             ); })}
-          </ol>
+            <li data-reveal><Link className="dh-sv-a dh-sv-all" href="/cases/" prefetch={false}><b>작업 사진 {CASES.length}장<br />전체 보기</b><IconArrow /></Link></li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="dh-sec dh-mist">
+        <div className="wrap">
+          <Head no="02" label="진행 순서">문의부터 <em>배수 확인</em>까지</Head>
+          <ol className="dh-fl">{FLOW.map((x, i) => <li key={x.t} data-reveal><figure className="mask"><CaseImg id={x.id} /></figure><i>STEP {no2(i)}</i><h3>{x.t}</h3><p>{x.d}</p></li>)}</ol>
         </div>
       </section>
 
       <section className="dh-sec dh-ink">
         <div className="wrap">
-          <Head no="02" label="증상과 원인" sub="같은 막힘이라도 원인에 따라 작업이 달라집니다.">이런 증상이면 <em>배관을 확인할 때</em>입니다</Head>
+          <Head no="03" label="증상과 원인" sub="같은 막힘이라도 원인에 따라 작업이 달라집니다.">이런 증상이면 <em>배관을 확인할 때</em>입니다</Head>
           <ol className="dh-sy">
             {SYMPTOMS.map((x, i) => (
               <li key={x.t} data-reveal>
@@ -111,13 +118,6 @@ export function Home() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section className="dh-sec dh-mist">
-        <div className="wrap">
-          <Head no="03" label="진행 순서">문의부터 <em>배수 확인</em>까지</Head>
-          <ol className="dh-fl" data-reveal>{FLOW.map((x, i) => <li key={x.t}><i>{no2(i)}</i><h3>{x.t}</h3><p>{x.d}</p></li>)}</ol>
         </div>
       </section>
 
