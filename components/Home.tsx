@@ -15,7 +15,7 @@ const HOME_DESC = '전주·전북 하수구·변기·싱크대 막힘과 역류,
 export const homeMetadata: Metadata = {
   title: HOME_TITLE,
   description: HOME_DESC,
-  keywords: ['다뚜러', '하수구막힘', '변기막힘', '싱크대막힘', '고압세척', '누수탐지', '전주', '군산', '익산', '정읍', '남원', '김제', '완주', '부안'],
+  keywords: ['다뚜러', '하수구막힘', '변기막힘', '싱크대막힘', '고압세척', '누수탐지', '전주', '군산', '익산', '정읍', '남원', '김제', '완주', '부안'].join(', '),
   alternates: { canonical: '/', types: { 'application/rss+xml': '/rss.xml' } },
   ...shareMeta('home', `${BRAND} 전주 하수구·변기·싱크대 막힘`, { title: HOME_TITLE, description: HOME_DESC, url: '/' }),
 };
