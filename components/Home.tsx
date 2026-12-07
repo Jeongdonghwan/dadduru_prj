@@ -10,8 +10,8 @@ import { BRAND, BUSINESS, CONTACT, shareMeta } from '../lib/site';
 import { faqJsonLd, itemListJsonLd } from '../lib/jsonld';
 import { Actions, CaseImg, HeroCta, IconArrow, JsonLd } from './Common';
 
-const HOME_TITLE = `${BRAND} | 하수구막힘·변기막힘·싱크대막힘`;
-const HOME_DESC = '전주·군산·익산·정읍·남원·김제 등 전북 지역 하수구·변기·싱크대 막힘, 고압세척, 배관 내시경, 누수 탐지. 배관 속을 확인한 뒤 작업합니다.';
+const HOME_TITLE = `${BRAND} | 전주 하수구막힘·변기막힘·싱크대막힘`;
+const HOME_DESC = '전주·전북 하수구·변기·싱크대 막힘과 역류, 하수구 고압세척, 배관 내시경 촬영, 누수 탐지. 배관 속을 확인한 뒤 작업합니다.';
 export const homeMetadata: Metadata = {
   title: HOME_TITLE,
   description: HOME_DESC,
