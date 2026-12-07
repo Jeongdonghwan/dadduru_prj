@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+__pycache__/
+tsconfig.tsbuildinfo
+deploy/
+_preview/
+source/blog_img/
+source/blog_img/
+.lastmod.json
+.deploy.git/
+public/og/
