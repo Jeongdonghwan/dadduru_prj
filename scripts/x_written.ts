@@ -18,7 +18,7 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
   const kw = p.kw;
   if (!r.h1sub || subs.has(r.h1sub)) bad.push(`${kw}: h1 수식어 없음·중복 '${r.h1sub}'${subs.has(r.h1sub) ? ` ↔ ${subs.get(r.h1sub)}` : ''}`); subs.set(r.h1sub, kw);
   if (r.title.length > 40 || !r.title.startsWith(kw)) bad.push(`${kw}: title ${r.title.length}자 ${r.title}`);
-  if (r.sections.length !== 6) bad.push(`${kw}: 절 ${r.sections.length}개`);
+  if (r.sections.length < (p.wave > 1 ? 7 : 6) || r.sections.length > 8) bad.push(`${kw}: 절 ${r.sections.length}개`); // 2번 묶음부터 질문형 절 1~2개 추가(§5-7 9번)
   if (r.sections.filter((x) => x.h.includes(kw)).length > 2) bad.push(`${kw}: 키워드 h2 2개 초과`);
   if (r.faq.length !== 5) bad.push(`${kw}: FAQ ${r.faq.length}개`);
   for (const q of r.faq) { if (q.a.split(/(?<=[.?!])\s+/)[0].length < 14) bad.push(`${kw}: 답 첫 문장 짧음 | ${q.q}`); if (sents(q.a).length < 2) bad.push(`${kw}: 답 2문장 미만 | ${q.q}`); }

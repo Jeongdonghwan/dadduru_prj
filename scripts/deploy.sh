@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 빌드 결과(out/)만 deploy 브랜치로 올린다. GitHub Actions(.github/workflows/deploy.yml)가 main 푸시마다 + 매일 06:00 KST 실행.
 #   bash scripts/deploy.sh <https://도메인>
-# 열 묶음은 날짜로 정한다(data/drip.json — lib/site.ts OPEN_WAVE·make_og.py 가 같은 계산). 점검용 전체 빌드는 OPEN_WAVE=4 를 앞에.
+# 열 묶음은 날짜로 정한다(data/drip.json — lib/site.ts OPEN_WAVE·make_og.py 가 같은 계산). 점검용 전체 빌드는 OPEN_WAVE=5 를 앞에.
 # 서버 갱신: cd /var/www/dattureo && git fetch -q origin deploy && git reset -q --hard origin/deploy
 set -euo pipefail
 URL=${1:?https://도메인}

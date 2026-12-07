@@ -1,4 +1,4 @@
-// 지역 이름을 뺀 문장을 전부 모아 읽어 본다 — OPEN_WAVE=4 npx tsx scripts/x_uniq.ts
+// 지역 이름을 뺀 문장을 전부 모아 읽어 본다 — OPEN_WAVE=5 npx tsx scripts/x_uniq.ts
 import { OPEN_PAGES } from '../lib/data';
 import { ray } from '../lib/compose';
 const u = new Map<string, number>();

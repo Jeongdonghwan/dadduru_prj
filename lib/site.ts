@@ -21,7 +21,7 @@ export const BUSINESS = {
   opened: '2020-02-12',
 };
 
-// 순차 오픈: 이 묶음 이하의 페이지만 빌드·사이트맵·내부링크에 포함된다 (data/drip.json: 오픈일부터 2일마다 한 묶음, 4묶음)
+// 순차 오픈: 이 묶음 이하의 페이지만 빌드·사이트맵·내부링크에 포함된다 (data/drip.json: 오픈일부터 하루 한 묶음, 5묶음 — 누적 25·40·60·80·100%, 사용자 결정 2026-12-07)
 import drip from '../data/drip.json';
 const kstToday = (process.env.BUILD_DATE || new Date(Date.now() + 9 * 3600e3).toISOString()).slice(0, 10);
 export const OPEN_WAVE = Number(process.env.OPEN_WAVE) ||

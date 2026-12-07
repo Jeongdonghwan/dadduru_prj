@@ -3,7 +3,7 @@
 먼저 `SITE.md`를 읽는다. 키워드, 사실 근거, 디자인, 검수 기록, 확인 필요 항목이 거기 있다.
 
 ## 현재 상태 (2026-12-07)
-- 전주·전북과 가까운 시·군 27곳의 하수구·변기·싱크대·배수구·고압세척·내시경·누수·교체 키워드 8,989쪽(`keywords/다뚜러_키워드.xlsx` 위에서부터). 4묶음으로 나눠 연다.
+- 전주·전북과 가까운 시·군 27곳의 하수구·변기·싱크대·배수구·고압세척·내시경·누수·교체 키워드 8,989쪽(`keywords/다뚜러_키워드.xlsx` 위에서부터). 5묶음으로 하루 한 묶음씩 연다(누적 25·40·60·80·100%). 2번 묶음부터는 새 글이 있는 쪽만 열린다.
 - 전화 010-5784-2369 하나뿐. 카카오톡·블로그·대표번호 없음. 버튼은 전화와 문자(`sms:`).
 - 도메인 dattureo.co.kr, 저장소 github.com/Jeongdonghwan/dadduru_prj (main = 소스, deploy = 빌드 결과). 오픈일은 `data/drip.json` 의 launch(2026-12-10, 사용자 확정 전).
 
@@ -21,7 +21,7 @@
 
 ## 명령
 - 데이터: `python -I scripts/build_places.py && python -I scripts/build_pages.py`
-- 조합기 점검: `OPEN_WAVE=4 npx tsx scripts/x_check.ts` / 표본 읽기: `OPEN_WAVE=4 npx tsx scripts/sample.ts "전주 효자동 하수구막힘"`
+- 조합기 점검: `OPEN_WAVE=5 npx tsx scripts/x_check.ts` / 표본 읽기: `OPEN_WAVE=5 npx tsx scripts/sample.ts "전주 효자동 하수구막힘"`
 - 표본 빌드: `OPEN_WAVE=1 BUILD_DATE=2026-12-10 python -I scripts/make_og.py && OPEN_WAVE=1 BUILD_DATE=2026-12-10 npx next build && python -I scripts/postbuild.py out`
 - 전체 점검: `python -I ~/.claude/skills/site-launch/scripts/check_all.py C:/side_Prj/dattureo_prj`
 - 메인 title·설명은 '전주' 포함 그대로 둔다. 메인에 메타 키워드(서비스·시군 이름)를 넣었다 (사용자 결정 2026-12-07).

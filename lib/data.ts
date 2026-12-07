@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 // 데이터 로더 — data/site-pages.json(키워드 페이지), places.json(전북·인근 지역), cases.json(현장 사진). 빌드 전용.
 import pagesData from '../data/site-pages.json';
 import placesData from '../data/places.json';
@@ -17,7 +19,8 @@ export interface Place { key: string; name: string; city: string; kind: '도' | 
 export interface Case { id: string; job: string; where: string; city: string | null; place: string | null; space: string; scene: string; tags: string[]; w: number; h: number }
 
 export const ALL_PAGES = pagesData.pages as Page[];
-export const OPEN_PAGES = ALL_PAGES.filter((p) => p.wave <= OPEN_WAVE);
+// 2번 묶음부터는 새로 쓴 글(content/pages/<slug>.json)이 있는 쪽만 연다 — 조합기 글로는 열지 않는다(사용자 결정 2026-12-07)
+export const OPEN_PAGES = ALL_PAGES.filter((p) => p.wave <= OPEN_WAVE && (p.wave === 1 || fs.existsSync(path.join(process.cwd(), 'content', 'pages', `${p.slug}.json`))));
 const openSet = new Set(OPEN_PAGES.map((p) => p.slug));
 export const isOpen = (slug: string) => openSet.has(slug);
 
