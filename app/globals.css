@@ -777,3 +777,12 @@ h1, .sh h2, .page-title, .closing h2, .area-h { font-weight: 800; letter-spacing
   .js .dh-hd[data-reveal]::before { transform: none; }
 }
 .dh-ink .dh-hd > p:first-child b, .dh-indigo .dh-hd > p:first-child b { color: var(--gold); }
+
+/* 상단 메뉴 하위 — 작업 안내 아래 서비스 7개 (마우스·키보드 포커스로 열림, 모바일은 숨김) */
+.nav-dd { position: relative; }
+.nav-sub { position: absolute; top: 100%; left: -20px; min-width: 210px; padding: 18px 0 8px; visibility: hidden; opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s var(--ease), visibility .2s; }
+.nav-sub::before { content: ''; position: absolute; inset: 12px 0 0; background: #fff; border: 1px solid var(--line); border-top: 2px solid var(--blue); z-index: -1; }
+.nav-dd:hover .nav-sub, .nav-dd:focus-within .nav-sub { visibility: visible; opacity: 1; transform: none; }
+.nav .nav-sub a { display: block; padding: 9px 20px; font-size: .92rem; white-space: nowrap; }
+.nav .nav-sub a::after { display: none; }
+.nav .nav-sub a:hover { background: var(--sky-soft); }

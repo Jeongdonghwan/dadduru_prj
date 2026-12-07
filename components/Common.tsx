@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { BRAND, CONTACT, BUSINESS, UPDATED, tel } from '../lib/site';
 export const sms = tel.replace('tel:', 'sms:');
 import { CASES, Case } from '../lib/data';
+import { SVC, SVC_ORDER } from '../lib/svc';
 
 export const JsonLd = ({ data }: { data: object | object[] }) => (
   <>{(Array.isArray(data) ? data : [data]).map((d, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d).replace(/</g, '\\u003c') }} />)}</>
@@ -86,7 +87,14 @@ export const Header = () => (
         <span className="logo-text"><b>{BRAND}</b><small>하수구 · 변기 · 싱크대 막힘</small></span>
       </Link>
       <nav className="nav" aria-label="주 메뉴">
-        {NAV.map(([h, t]) => <Link key={h} href={h} className="hide-m" prefetch={false}>{t}</Link>)}
+        {NAV.map(([h, t]) => h !== '/service/' ? <Link key={h} href={h} className="hide-m" prefetch={false}>{t}</Link> : (
+          <div key={h} className="nav-dd hide-m">
+            <Link href={h} prefetch={false}>{t}</Link>
+            <div className="nav-sub">
+              {SVC_ORDER.map((k) => <Link key={k} href={`/service/${k}/`} prefetch={false}>{SVC[k].name}</Link>)}
+            </div>
+          </div>
+        ))}
         <a href={tel} className="nav-call" aria-label={`전화 ${CONTACT.phone}`}><IconPhone /><span>{CONTACT.phone}</span></a>
       </nav>
     </div>
