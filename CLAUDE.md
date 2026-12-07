@@ -5,7 +5,7 @@
 ## 현재 상태 (2026-12-07)
 - 전주·전북과 가까운 시·군 27곳의 하수구·변기·싱크대·배수구·고압세척·내시경·누수·교체 키워드 8,989쪽(`keywords/다뚜러_키워드.xlsx` 위에서부터). 4묶음으로 나눠 연다.
 - 전화 010-5784-2369 하나뿐. 카카오톡·블로그·대표번호 없음. 버튼은 전화와 문자(`sms:`).
-- 도메인·GitHub 저장소·오픈일은 아직 정해지지 않았다. `lib/site.ts` 의 SITE_URL 은 자리표시(`dattureo.example`), `data/drip.json` 의 launch 는 임시값(2026-12-10)이다. 정해지면 둘을 같이 바꾼다.
+- 도메인 dattureo.co.kr, 저장소 github.com/Jeongdonghwan/dadduru_prj (main = 소스, deploy = 빌드 결과). 오픈일은 `data/drip.json` 의 launch(2026-12-10, 사용자 확정 전).
 
 ## 지킬 것
 - 대답은 한국어.

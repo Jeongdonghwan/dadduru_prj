@@ -1,7 +1,7 @@
 // 사이트 설정 — 연락처·도메인은 이 파일만 고치면 전 페이지에 반영된다.
 // 근거: source/FACTS.md (명함·사업자등록증·현장 사진, 2026-12-07). 영업 시간은 확인하지 않아 적지 않는다.
 
-export const SITE_URL = process.env.SITE_URL || 'https://dattureo.example'; // 도메인 미정 — 정해지면 여기와 data/drip.json 을 같이 바꾼다
+export const SITE_URL = process.env.SITE_URL || 'https://dattureo.co.kr'; // data/drip.json 의 siteUrl 과 같이 바꾼다
 export const BRAND = '다뚜러';
 export const SITE_NAME = `${BRAND} | 전주·전북 하수구·변기·싱크대 막힘`;
 
