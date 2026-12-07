@@ -5,6 +5,8 @@
 //   문단은 한 벌을 통째로 싣는다(섞어 붙이지 않는다). 글자 수를 맞추려고 문장을 덧붙이지 않고, 키워드 횟수 하한도 없다.
 // 사실: 업체는 source/FACTS.md(명함·사업자등록증·사진), 지역은 data/places.json(K-apt·행정안전부). 가격·비율·시간·보장·영업 시간은 쓰지 않는다.
 // n = 지역 표기('전주', '전주 완산구', '노송동' — 키워드 앞부분 그대로), w = 페이지 단어('하수구막힘'), mod = 수식어('업체'·'비용'…).
+import fs from 'fs';
+import path from 'path';
 import { Page, Place, PLACES, seedOf, related } from './data';
 import { BRAND, CONTACT, kwTitle } from './site';
 import { SVC, WORD_LINE, intentOf, Intent } from './svc';
@@ -207,7 +209,10 @@ export function ray(p: Page) {
   const cf = shuffle(COMMON_FAQ, s, 'cq').slice(0, 2).map((f) => ({ q: f.q(n, w), a: withFact(f.a, f.tag) }));
   const faq = [...sf, ...cf];
 
-  return { title, cat: `${p.city} · ${CAT[P.kind]} · ${svc.name}`, h1sub, lead, summary, facts, sections, faq, svc, description: desc80(p, P) };
+  // §5-7(2026-12-07): 페이지마다 새로 쓴 글(content/pages/<slug>.json)이 있으면 조합 글 대신 싣는다. 형식(h1·title·description·정보 칸)은 그대로
+  const wf = path.join(process.cwd(), 'content', 'pages', `${p.slug}.json`);
+  const written: Partial<{ h1sub: string; lead: string; summary: string; sections: { h: string; p: string }[]; faq: { q: string; a: string }[] }> = fs.existsSync(wf) ? JSON.parse(fs.readFileSync(wf, 'utf8')) : {};
+  return { title, cat: `${p.city} · ${CAT[P.kind]} · ${svc.name}`, h1sub, lead, summary, facts, sections, faq, svc, description: desc80(p, P), ...written, ...(written.h1sub ? { title: kwTitle(p.kw, written.h1sub) } : {}) };
 }
 
 // description 45~80자(§5-3): 키워드 → 이 페이지 관련 링크에 실제로 있는 다른 작업 2~3개 → 페이지 사실 하나 → 문의 전화.
