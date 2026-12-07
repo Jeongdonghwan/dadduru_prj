@@ -48,7 +48,7 @@ for (const p of OPEN_PAGES) {
   for (const x of r.sections) if (x.p.split(p.kw).length - 1 > 3) add('한 문단 키워드 3회 초과', p.kw);
   tot.push(nsp(all));
   { const ss = sents(r.sections.map((x) => x.p).join(' ')); if (new Set(ss).size !== ss.length) add('한 페이지 안 같은 문장', p.kw); }
-  if (/(을를|를을|은는|는은|으로로|(?<![결효성])과와|undefined|NaN|\$\{| ,|\.\.| {2})/.test(all + r.title + r.description)) add('조사·치환 의심', `${p.kw}: ${(all.match(/.{12}(을를|를을|은는|는은|으로로|(?<![결효성])과와|undefined|NaN|\$\{| ,|\.\.| {2}).{12}/) || [''])[0]}`);
+  if (/(을를|를을|은는|는은|으로로|(?<![결효성사])과와|undefined|NaN|\$\{| ,|\.\.| {2})/.test(all + r.title + r.description)) add('조사·치환 의심', `${p.kw}: ${(all.match(/.{12}(을를|를을|은는|는은|으로로|(?<![결효성사])과와|undefined|NaN|\$\{| ,|\.\.| {2}).{12}/) || [''])[0]}`);
   fact.set(p.slug, new Set(sents([r.lead, r.summary, r.sections[1].p].join(' '))));
   body.set(p.slug, new Set(sents([r.lead, r.summary, ...r.sections.map((x) => x.p), ...r.faq.map((f) => f.a)].join(' '))));
 }
