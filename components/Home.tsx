@@ -67,19 +67,14 @@ export function Home() {
       <JsonLd data={[faqJsonLd(FAQ), itemListJsonLd(jeonju.slice(0, 30).map((p) => ({ name: p.kw, path: pageEncodedPath(p) })))]} />
 
       <section className="dh-hero">
-        <div className="dh-slides">{HERO.map((id, i) => <CaseImg key={id} id={id} lazy={i > 0} />)}</div>
         <div className="wrap dh-hero-in">
-          <p className="dh-eye">전주 · 전북 배관 설비</p>
-          <h1><span><i>전주 하수구·변기·싱크대 막힘</i></span>{' '}<span><i>배관 속을 보고 뚫습니다</i></span></h1>
-          <p className="dh-lead">막힌 자리와 원인을 먼저 확인합니다. 가까운 막힘은 케이블 장비로, 배관 벽에 붙은 찌꺼기와 건물 밖 배관은 고압세척으로 작업합니다.</p>
-          <HeroCta />
-        </div>
-        <div className="wrap">
-          <dl className="dh-spec">
-            <div><dt>하는 일</dt><dd>하수구 고압세척 · 배관 내시경 촬영 · 싱크대·변기 뚫음 · 관로 누수 탐지</dd></div>
-            <div><dt>소재지</dt><dd>{BUSINESS.region} {BUSINESS.locality}</dd></div>
-            <div><dt>문의</dt><dd>{CONTACT.phone} · {CONTACT.hours}</dd></div>
-          </dl>
+          <div>
+            <p className="dh-eye">전주 · 전북 배관 설비</p>
+            <h1><span><i>전주 하수구·변기·싱크대 막힘</i></span>{' '}<span><i>배관 속을 보고</i></span>{' '}<span><i><em>뚫습니다</em></i></span></h1>
+            <p className="dh-lead">막힌 자리와 원인을 먼저 확인합니다. 가까운 막힘은 케이블 장비로, 배관 벽에 붙은 찌꺼기와 건물 밖 배관은 고압세척으로 작업합니다.</p>
+            <HeroCta />
+          </div>
+          <div className="dh-slides">{HERO.map((id, i) => <CaseImg key={id} id={id} lazy={i > 0} />)}</div>
         </div>
       </section>
 
