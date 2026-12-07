@@ -50,8 +50,8 @@ export default function KeywordPage({ params }: { params: { slug: string } }) {
         data={[
           breadcrumbJsonLd([
             { name: '홈', path: '/' },
-            { name: '지역', path: '/area/' },
-            { name: `${p.city} 지역 안내`, path: cityEncodedPath(p.city) },
+            { name: r.svc.name, path: `/service/${encodeURIComponent(p.service)}/` },
+            { name: `${p.city} 배관 설비`, path: cityEncodedPath(p.city) },
             { name: p.kw, path },
           ]),
           webPageJsonLd({ name: r.title, description: r.description, path }),
