@@ -24,3 +24,4 @@
 - 조합기 점검: `OPEN_WAVE=4 npx tsx scripts/x_check.ts` / 표본 읽기: `OPEN_WAVE=4 npx tsx scripts/sample.ts "전주 효자동 하수구막힘"`
 - 표본 빌드: `OPEN_WAVE=1 BUILD_DATE=2026-12-10 python -I scripts/make_og.py && OPEN_WAVE=1 BUILD_DATE=2026-12-10 npx next build && python -I scripts/postbuild.py out`
 - 전체 점검: `python -I ~/.claude/skills/site-launch/scripts/check_all.py C:/side_Prj/dattureo_prj`
+- 메인 title 은 지역 이름 없이 `다뚜러 | 하수구막힘·변기막힘·싱크대막힘`, 설명에 주요 시·군 이름, 메타 키워드(서비스·시군 이름)를 넣는다 (사용자 결정 2026-12-07 — 전주 밖 지역도 방문).
