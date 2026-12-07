@@ -619,11 +619,6 @@ h1, .sh h2, .page-title, .closing h2, .area-h { font-weight: 800; letter-spacing
 .nav a { position: relative; }
 .nav a:not(.nav-call)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
 .nav a:not(.nav-call):hover::after { transform: none; }
-.nav-m { display: none; }
-@media (max-width: 860px) {
-  .nav-m { display: flex; gap: 22px; overflow-x: auto; padding-top: 2px; padding-bottom: 12px; font-size: .92rem; font-weight: 600; white-space: nowrap; }
-  .nav-m a { text-decoration: none; }
-}
 
 /* ---------- 다뚜러 메인 ---------- */
 /* 메인에서만 헤더를 사진 위에 투명하게 얹고, 내려가면 흰 띠로 */
@@ -803,4 +798,6 @@ body:has(.dh-hero) .site-header .nav-call { background: var(--gold); color: var(
 }
 .dh-hero .hc-sms { color: #fff; }
 .dh-ink .dh-hd > p:first-child b, .dh-indigo .dh-hd > p:first-child b { color: var(--gold); }
-@media (max-width: 860px) { .wrap.nav-m { padding-left: 16px; padding-right: 16px; } }
+body:has(.dh-hero) .site-header .nav-m { border-top-color: rgba(255,255,255,.2); }
+body:has(.dh-hero) .site-header .nav-m a + a { border-left-color: rgba(255,255,255,.2); }
+.scrolled body:has(.dh-hero) .site-header .nav-m, .scrolled body:has(.dh-hero) .site-header .nav-m a + a { border-color: var(--line); }
